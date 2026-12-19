@@ -27,5 +27,15 @@ module.exports = {
         tsconfigRootDir: __dirname,
       },
     },
+    {
+      files: ['src/**/*.test.ts', 'src/**/*.test.tsx', 'src/**/*.spec.ts', 'src/**/*.spec.tsx'],
+      extends: [
+        'plugin:@typescript-eslint/recommended',
+      ],
+      parserOptions: {
+        project: ['./tsconfig.json'],
+        tsconfigRootDir: __dirname,
+      },
+    },
   ],
 }
