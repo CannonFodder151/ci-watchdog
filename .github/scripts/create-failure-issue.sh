@@ -94,7 +94,7 @@ GH_ASSIGNEE=$(echo "$AGENT_MAPPING" | jq -r --arg wf "$WORKFLOW_NAME" '.[$wf] //
 
 BODY_CONTENT=$(cat /tmp/issue_body.md)
 
-if [[ "$GH_ASSIGNEE" =~ ^[a-zA-Z0-9]([a-zA-Z0-9-]){0,38}$ ]] && [[ ! "$GH_ASSIGNEE" =~ ^[0-9a-f-]{36}$ ]]; then
+if [[ "$GH_ASSIGNEE" =~ ^[a-zA-Z0-9]([a-zA-Z0-9-]){0,38}$ ]] && ! [[ "$GH_ASSIGNEE" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]]; then
   ISSUE_RESPONSE=$(curl -s -X POST "https://api.github.com/repos/$REPO/issues" \
     -H "Authorization: Bearer $GITHUB_TOKEN" \
     -H "Accept: application/vnd.github+json" \
