@@ -19,6 +19,7 @@ module.exports = {
   overrides: [
     {
       files: ['src/**/*.ts', 'src/**/*.tsx'],
+      excludedFiles: ['src/**/*.test.ts', 'src/**/*.test.tsx', 'src/**/*.spec.ts', 'src/**/*.spec.tsx'],
       extends: [
         'plugin:@typescript-eslint/recommended-type-checked',
       ],
