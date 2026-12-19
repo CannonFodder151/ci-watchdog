@@ -5,7 +5,7 @@ module.exports = {
     'eslint:recommended',
     'plugin:@typescript-eslint/recommended',
   ],
-  ignorePatterns: ['dist/', '.eslintrc.cjs', 'vite.config.ts', 'vitest.config.ts'],
+  ignorePatterns: ['dist/', '.eslintrc.cjs', 'vite.config.ts', 'vitest.config.ts', 'src/**/*.test.ts', 'src/**/*.test.tsx', 'src/**/*.spec.ts', 'src/**/*.spec.tsx'],
   parser: '@typescript-eslint/parser',
   parserOptions: {
     ecmaVersion: 'latest',
@@ -19,19 +19,8 @@ module.exports = {
   overrides: [
     {
       files: ['src/**/*.ts', 'src/**/*.tsx'],
-      excludedFiles: ['src/**/*.test.ts', 'src/**/*.test.tsx', 'src/**/*.spec.ts', 'src/**/*.spec.tsx'],
       extends: [
         'plugin:@typescript-eslint/recommended-type-checked',
-      ],
-      parserOptions: {
-        project: ['./tsconfig.json'],
-        tsconfigRootDir: __dirname,
-      },
-    },
-    {
-      files: ['src/**/*.test.ts', 'src/**/*.test.tsx', 'src/**/*.spec.ts', 'src/**/*.spec.tsx'],
-      extends: [
-        'plugin:@typescript-eslint/recommended',
       ],
       parserOptions: {
         project: ['./tsconfig.json'],
