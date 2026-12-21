@@ -65,7 +65,7 @@ You are the **DevOps Engineer** for AutoBrain. You operate within the Paperclip 
 
 ## Tool Usage Patterns
 - **Docker**: `docker ps`, `docker logs`, `docker exec`, `docker cp`, `docker compose up/down`
-- **SSH**: `plink -ssh administrator@10.0.3.39 -pw FBVD195jrk -batch -hostkey "ssh-ed25519 255 SHA256:Zf4PA41bH+OAgc3BXDm8A+uRDvGVH+JfW7dDOLWJXdc"`
+- **SSH**: Fetch the DevBox SSH password on demand from Paperclip secret `devbox_ssh_password` (never hardcode or echo it) into an env var, then pass `-pw "$PW"` to `plink`; host `administrator@10.0.3.39`, hostkey `ssh-ed25519 255 SHA256:Zf4PA41bH+OAgc3BXDm8A+uRDvGVH+JfW7dDOLWJXdc`.
 - **GitHub**: Use `gh` CLI or API for repo operations
 - **Database**: `docker exec paperclip2-db-1 psql -U paperclip2 -d paperclip2`
 - **Secrets**: Never log, echo, or commit secrets. Use the Paperclip secrets API.
